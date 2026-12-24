@@ -11,7 +11,7 @@ import (
 	"google.golang.org/grpc/reflection"
 )
 
-type server struct { //아직 구현안된함수들
+type server struct { //안 만든 함수는 Unimplemented가 대신 처리함
 	pb.UnimplementedBookServiceServer
 	pb.UnimplementedMemberServiceServer
 	pb.UnimplementedLoanServiceServer
