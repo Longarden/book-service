@@ -1,0 +1,30 @@
+// 도서 관리 서비스 ERD
+
+Table books {
+  id bigint [pk, note: '책 번호']
+  title varchar [not null, note: '제목']
+  author varchar [not null, note: '저자 이름']
+  isbn varchar [not null, note: 'ISBN. 같은 책이 여러 권이면 겹칠 수 있음']
+  page_count int [not null, note: '쪽수']
+  create_time timestamp [not null, note: '등록 시각']
+}
+
+Table members {
+  id bigint [pk, note: '회원 번호']
+  name varchar [not null, note: '이름']
+  email varchar [unique, not null, note: '이메일. 겹치면 안 됨']
+}
+
+Table loans {
+  id bigint [pk, note: '대출 번호']
+  book_id bigint [not null, note: '빌린 책']
+  member_id bigint [not null, note: '빌린 회원']
+  loaned_at timestamp [not null, note: '빌린 시각']
+  due_at timestamp [not null, note: '반납 예정 시각']
+  returned_at timestamp [note: '반납한 시각. 비어 있으면 대출 중']
+}
+
+// 책 1권은 여러 번 대출될 수 있다
+Ref: loans.book_id ?> books.id
+// 회원 1명은 여러 번 빌릴 수 있다
+Ref: loans.member_id ?> members.id

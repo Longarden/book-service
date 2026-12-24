@@ -1,0 +1,11 @@
+# buf 기본 설정. book_service 폴더에서 "buf lint", "buf generate"를 칠 때 읽는다.
+version: v2
+
+# proto 파일이 있는 폴더 (book_service 기준 경로)
+modules:
+  - path: proto
+
+# buf lint가 검사할 규칙. STANDARD = 기본 규칙
+lint:
+  use:
+    - STANDARD
