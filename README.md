@@ -1,5 +1,5 @@
 # book-service
-golang-grpc-docker-k8s
+go-grpc-docker-k8s
 
 
 ## 실행
