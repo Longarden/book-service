@@ -1,0 +1,37 @@
+# 이 파일은 "buf generate"를 칠 때 buf가 읽는 주문서다.
+# book_service 폴더에서 친다. 결과는 gen/library/v1/ 에 생긴다.
+# 읽는 법: "이름: 값" / 들여쓰기 = 위 항목에 속함 / "-" = 목록의 한 항목
+
+# buf 설정 파일의 버전. 내 프로젝트 버전이 아니다. 지금은 v2를 쓴다.
+version: v2
+
+# [1] 생성된 Go 코드의 import 주소 정하기
+# managed: .proto에 직접 안 쓴 옵션을 buf가 대신 채워 주는 기능
+managed:
+  # 그 기능을 켠다. (true = 켜기, false = 끄기)
+  enabled: true
+  # override: 채울 값을 내가 직접 정한다. 아래에 목록으로 적는다.
+  override:
+    # 무엇을 정할지: go_package(Go import 주소)의 앞부분
+    - file_option: go_package_prefix
+      # 어떤 값으로: 모듈 이름(example.com/book_service) + 코드가 들어갈 폴더(/gen)
+      # go.mod의 "module example.com/book_service"와 앞부분이 같아야 한다.
+      value: example.com/book_service/gen
+
+# [2] 어떤 도구로 코드를 만들어 어디에 넣을지 정하기
+# plugins: 코드를 만드는 도구 목록. 아래에 "-"가 두 개니까 도구도 두 개다.
+plugins:
+  # 도구 1: message를 Go struct로 만든다. 결과 파일은 book.pb.go
+  # local = 내 컴퓨터에 설치된 프로그램을 쓴다는 뜻
+  - local: protoc-gen-go
+    # 결과를 gen 폴더에 넣는다. (book_service 기준 경로) 폴더가 없으면 만들어 준다.
+    out: gen
+    # proto 폴더 안의 구조(library/v1)를 gen 안에도 똑같이 만든다.
+    opt: paths=source_relative
+
+  # 도구 2: service를 서버 인터페이스와 클라이언트로 만든다. 결과 파일은 book_grpc.pb.go
+  - local: protoc-gen-go-grpc
+    # 도구 1과 같은 폴더에 넣는다.
+    out: gen
+    # 도구 1과 같은 폴더 구조를 쓴다.
+    opt: paths=source_relative
